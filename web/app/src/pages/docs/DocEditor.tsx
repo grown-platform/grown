@@ -839,7 +839,7 @@ export function DocEditor({ user }: DocEditorProps) {
 
   // Page geometry: the section at the caret drives the ruler; the first
   // section the pageless sheet; the layout the paginated view.
-  const secProps = editor && !editor.isDestroyed ? currentSection(editor).props : (pg?.settings.section ?? null) ?? {
+  const secProps = editor && !editor.isDestroyed ? currentSection(editor).props : pg?.settings.section ?? {
     pageW: 612, pageH: 792, orient: "portrait" as const, margins: { top: 72, bottom: 72, left: 72, right: 72, header: 36, footer: 36, gutter: 0 },
   };
   const indents: Indents = { left: secProps.margins.left / 72, right: secProps.margins.right / 72, firstLine };

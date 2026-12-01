@@ -234,7 +234,8 @@ describe("OnlyOffice copy/paste: paste HTML", () => {
     // Copying a page break hands other editors Word's page-break <br>, and
     // pasting that back gives a page break again.
     const copied = copyAll(e).html;
-    expect(copied).toMatch(/<br[^>]*page-break-before: always/);
+    // jsdom >= 27 (like browsers) serializes the legacy property as break-before.
+    expect(copied).toMatch(/<br[^>]*(page-break-before: always|break-before: page)/);
     expect(types(pasted(copied))).toContain("pageBreak");
   });
 });
