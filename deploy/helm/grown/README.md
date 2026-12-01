@@ -353,10 +353,10 @@ the issuer to be browser-reachable.
 
 | | 0.4.x | 0.5.0 |
 |---|---|---|
-| Postgres | `postgres:17.2-alpine` | `postgres:18.6-alpine` (PG18 data layout, see below) |
-| Zitadel | `v2.71.0` | `v4.20.1` |
+| Postgres | `postgres:17.2-alpine` | `postgres:18.7-alpine` (PG18 data layout, see below) |
+| Zitadel | `v2.71.0` | `v4.20.8` |
 | rustfs | `1.0.0-beta.7` | `1.0.4` (GA) |
-| Zitadel provision hook | `alpine/k8s:1.32.2` | `alpine/k8s:1.37.2` |
+| Zitadel provision hook | `alpine/k8s:1.32.2` | `alpine/k8s:1.37.3` |
 | rustfs bucket-init hook | `aws-cli:2.22.35` | `aws-cli:2.39.6` |
 | `migrateFromMinio` | `rclone:1.75.1` | `rclone:1.76.0` |
 
@@ -407,7 +407,7 @@ Postgres to the 0.4.x image and layout so nothing changes there yet:
 
 ```sh
 helm upgrade <rel> deploy/helm/grown -n <ns> --reuse-values \
-  --set zitadel.image.tag=v4.20.1 \
+  --set zitadel.image.tag=v4.20.8 \
   --set postgres.image.tag=17.2-alpine \
   --set postgres.dataMountPath=/var/lib/postgresql/data \
   --set postgres.pgdata=/var/lib/postgresql/data/pgdata
