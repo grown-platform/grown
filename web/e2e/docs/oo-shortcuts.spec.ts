@@ -13,10 +13,10 @@ import { openDoc } from "./helpers";
 // rather than word starts when moving right).
 
 const isMac = process.platform === "darwin";
-// The app's keymap ("Mod") follows navigator.platform, which Playwright
-// (>= 1.60) leaves as the host's even under the "Desktop Chrome" device:
-// Cmd on a macOS host, Ctrl elsewhere.
-const MOD = "ControlOrMeta";
+// The "Desktop Chrome" device reports a Windows platform, so the app's
+// keymap ("Mod") expects Ctrl even on a macOS host, while native caret
+// movement and deletion still follow the host OS.
+const MOD = "Control";
 const WORD = isMac ? "Alt" : "Control";
 const DOC_START = isMac ? "Meta+ArrowUp" : "Control+Home";
 const DOC_END = isMac ? "Meta+ArrowDown" : "Control+End";
