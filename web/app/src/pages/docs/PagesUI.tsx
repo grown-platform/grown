@@ -389,7 +389,7 @@ export function printPages(sheet: HTMLElement, dl: DocLayout, pages: number[]) {
   window.setTimeout(cleanup, 60_000);
 }
 
-export function PrintPreview({ editor, sheetRef, open, onClose }: { editor: Editor | null; sheetRef: React.RefObject<HTMLDivElement>; open: boolean; onClose: () => void }) {
+export function PrintPreview({ editor, sheetRef, open, onClose }: { editor: Editor | null; sheetRef: React.RefObject<HTMLDivElement | null>; open: boolean; onClose: () => void }) {
   const [range, setRange] = useState("");
   const [ready, setReady] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
