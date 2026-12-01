@@ -5,7 +5,7 @@
 import type { Editor } from "@tiptap/core";
 import type { Node as PMNode } from "@tiptap/pm/model";
 import * as Y from "yjs";
-import { prosemirrorJSONToYXmlFragment, yXmlFragmentToProseMirrorRootNode } from "y-prosemirror";
+import { prosemirrorJSONToYXmlFragment, yXmlFragmentToProseMirrorRootNode } from "@tiptap/y-tiptap";
 import { getDocModel } from "../docModel";
 import { marginSchema } from "../margin";
 import type { DocxComment, DocxImport } from "./model";
@@ -45,7 +45,7 @@ export function applyDocxImport(editor: Editor, imp: DocxImport): void {
   };
   if (ydoc) ydoc.transact(write);
   else write();
-  editor.commands.setContent(imp.doc);
+  editor.commands.setContent(imp.doc, { emitUpdate: false });
   // Custom XML parts, then protection last (it may lock the editor).
   for (const p of imp.customXml ?? []) putCustomXml(editor, p);
   if (imp.protection) setProtection(editor, imp.protection);

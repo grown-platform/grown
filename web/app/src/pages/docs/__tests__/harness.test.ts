@@ -24,9 +24,9 @@ describe("docs harness", () => {
     const names = e.extensionManager.extensions.map((x) => x.name);
     expect(names).toContain("suggesting");
     expect(names).toContain("footnote");
-    expect(names).toContain("history");
+    expect(names).toContain("undoRedo"); // TipTap 3 renamed StarterKit's history
     expect(names).not.toContain("collaboration");
-    expect(names).not.toContain("collaborationCursor");
+    expect(names).not.toContain("collaborationCaret");
   });
 
   it("loads HTML and reads paragraphs", () => {

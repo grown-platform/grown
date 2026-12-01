@@ -13,7 +13,7 @@
 //           verticalAlign (top | middle | bottom), margins ("t r b l" pt)
 // Column widths stay TipTap's per-cell `colwidth` (px).
 import { Extension, mergeAttributes, type Editor, type JSONContent } from "@tiptap/core";
-import Table, { TableView } from "@tiptap/extension-table";
+import { Table, TableView } from "@tiptap/extension-table";
 import TableRow from "@tiptap/extension-table-row";
 import TableHeader from "@tiptap/extension-table-header";
 import TableCell from "@tiptap/extension-table-cell";

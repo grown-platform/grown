@@ -5,7 +5,7 @@
 // channel the importer uses, so styles and lists come along).
 import type { Editor } from "@tiptap/core";
 import type { Node as PMNode, Schema } from "@tiptap/pm/model";
-import { yXmlFragmentToProseMirrorRootNode } from "y-prosemirror";
+import { yXmlFragmentToProseMirrorRootNode } from "@tiptap/y-tiptap";
 import { createCollab } from "../collab";
 import { createDoc, getVersion, listVersions } from "../api";
 import { getDocModel } from "../docModel";

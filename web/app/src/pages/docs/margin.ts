@@ -110,7 +110,7 @@ export const MarginField = Node.create({
  *  part of the schema so changes in headers and footers can be tracked. */
 export function marginExtensions(): Extensions {
   return [
-    StarterKit.configure({ history: false }),
+    StarterKit.configure({ undoRedo: false, link: false, underline: false, listKeymap: false, trailingNode: false }),
     Underline,
     TextAlign.configure({ types: ["heading", "paragraph"] }),
     InsertionMark,

@@ -40,6 +40,9 @@ export function MarginEditor({
 }: MarginEditorProps) {
   const editor = useEditor(
     {
+      // TipTap 3 no longer re-renders on every transaction by default; the
+      // toolbars read editor state during render, so keep the v2 behaviour.
+      shouldRerenderOnTransaction: true,
       editable,
       extensions: [
         ...marginExtensions(),

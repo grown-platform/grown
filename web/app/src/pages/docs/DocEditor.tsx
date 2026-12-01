@@ -234,6 +234,9 @@ export function DocEditor({ user }: DocEditorProps) {
 
   const editor = useEditor(
     {
+      // TipTap 3 no longer re-renders on every transaction by default; the
+      // toolbars read editor state during render, so keep the v2 behaviour.
+      shouldRerenderOnTransaction: true,
       extensions: buildExtensions({
         ydoc: collab.ydoc,
         provider: collab.provider,
@@ -396,7 +399,7 @@ export function DocEditor({ user }: DocEditorProps) {
       const seed = sessionStorage.getItem(`docseed:${id}`);
       if (seed === null) return;
       sessionStorage.removeItem(`docseed:${id}`);
-      editor.commands.setContent(seed);
+      editor.commands.setContent(seed, { emitUpdate: false });
     };
     const onSync = (synced: boolean) => {
       if (!synced) return;

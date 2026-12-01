@@ -118,7 +118,7 @@ export function VersionHistory({
     try {
       const restored = await restoreVersion(docId, selected.id);
       // Load the restored content into the live document so collaborators see it.
-      editor.commands.setContent(restored.content_html || preview || "");
+      editor.commands.setContent(restored.content_html || preview || "", { emitUpdate: false });
       setSelected(null);
       setPreview(null);
       load();

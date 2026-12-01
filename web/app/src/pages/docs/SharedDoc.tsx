@@ -69,6 +69,9 @@ function SharedEditor({ token, info }: { token: string; info: ShareInfo }) {
 
   const editor = useEditor(
     {
+      // TipTap 3 no longer re-renders on every transaction by default; the
+      // toolbars read editor state during render, so keep the v2 behaviour.
+      shouldRerenderOnTransaction: true,
       editable: canEdit,
       extensions: buildExtensions({
         ydoc: collab.ydoc,

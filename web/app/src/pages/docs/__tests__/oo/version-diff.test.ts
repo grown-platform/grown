@@ -17,7 +17,7 @@
 // timeout would) wherever the upstream case starts a new history point.
 import { describe, expect, it } from "vitest";
 import * as Y from "yjs";
-import { yUndoPluginKey } from "y-prosemirror";
+import { yUndoPluginKey } from "@tiptap/y-tiptap";
 import type { Editor } from "@tiptap/core";
 import type { Node as PMNode } from "@tiptap/pm/model";
 import { EditorState } from "@tiptap/pm/state";

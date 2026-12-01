@@ -8,7 +8,7 @@ import { Node, type Editor } from "@tiptap/core";
 import type { Node as PMNode } from "@tiptap/pm/model";
 import katex from "katex";
 import "katex/dist/katex.min.css";
-import { type Content, contentFromAttr, run, serializeContent } from "./model";
+import { type Content, type Content as MathContent, contentFromAttr, run, serializeContent } from "./model";
 import { toLinear } from "./linear";
 import { toKatex } from "./latex";
 import { parseMathMLElement, toMathML } from "./mathml";
@@ -17,9 +17,9 @@ declare module "@tiptap/core" {
   interface Commands<ReturnType> {
     math: {
       /** Insert an equation at the selection and open it for editing. */
-      insertEquation: (opts?: { content?: Content; display?: boolean; edit?: boolean }) => ReturnType;
+      insertEquation: (opts?: { content?: MathContent; display?: boolean; edit?: boolean }) => ReturnType;
       /** Replace the equation at `pos`. */
-      updateEquation: (pos: number, eq: { content?: Content; display?: boolean }) => ReturnType;
+      updateEquation: (pos: number, eq: { content?: MathContent; display?: boolean }) => ReturnType;
     };
   }
 }

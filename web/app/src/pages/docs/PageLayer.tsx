@@ -15,7 +15,7 @@ import { Box } from "@mui/joy";
 import type { Editor } from "@tiptap/react";
 import type * as Y from "yjs";
 import { DOMSerializer } from "@tiptap/pm/model";
-import { yXmlFragmentToProseMirrorRootNode } from "y-prosemirror";
+import { yXmlFragmentToProseMirrorRootNode } from "@tiptap/y-tiptap";
 import { MarginEditor } from "./MarginEditor";
 import { marginSchema, MARGIN_FIELD_CSS } from "./margin";
 import { hfFragment, pageHfKind, type HfWhich, type PageBorders } from "./sections";
