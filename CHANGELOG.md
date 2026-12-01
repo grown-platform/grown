@@ -6,7 +6,24 @@ instances deploy automatically.
 
 ## Unreleased
 
-### Added
+## v0.5.0 (2026-12-01)
+
+A platform refresh: every toolchain and dependency is current (Go 1.27, Node
+26, React 19, TipTap 3, Vite 8), the Helm chart moves to Postgres 18 and
+Zitadel v4, the server gets a security hardening pass, and Docs and Sheets let
+each user pick Office or Google keyboard shortcuts.
+
+### Install
+
+- **Image:** `code.pick.haus/grown/grown:v0.5.0`
+- **Helm chart:** 0.5.2 (appVersion `v0.5.0`). **Upgrading from chart 0.4.x
+  needs a staged upgrade** (Zitadel one major at a time, then a Postgres
+  dump/restore); see "Upgrading from 0.4.x to 0.5.0" in
+  `deploy/helm/grown/README.md`.
+- **Plain manifests:** `deploy/manifests/grown.yaml`, re-rendered from chart
+  0.5.2.
+
+### Highlights
 
 - **Keyboard shortcut styles for Docs and Sheets.** Each user picks, per app,
   Microsoft Office style (Word / Excel, the default) or Google style (Google
@@ -23,17 +40,49 @@ instances deploy automatically.
   Shift+Space select column / row and Shift+F2 comment. See
   `docs/services/docs.md` and `docs/services/sheets.md`.
 
+### Security
+
+- **Same-origin WebSockets.** The collaboration and signalling sockets (Docs,
+  Sheets, Slides, Whiteboard, Chat, Projects, Meet, Telephony) now reject
+  connections from other origins, closing a cross-site WebSocket hijacking
+  hole. Extra trusted hosts can be listed in `GROWN_WS_ALLOWED_ORIGINS`.
+- **Real client IPs behind Cloudflare.** Rate limits and audit rows key on
+  `CF-Connecting-IP` instead of a client-supplied `X-Forwarded-For`, so the
+  limits can no longer be dodged by forging that header.
+- **Baseline security headers** on every response (`nosniff`,
+  `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN` via `GROWN_FRAME_OPTIONS`,
+  HSTS when secure cookies are on), and a per-request **access log**
+  (`GROWN_ACCESS_LOG=off` disables; query strings are never logged).
+- The document converter no longer echoes internal error details to the client.
+- Advisory fixes in Go (`x/net`, `x/crypto`, `x/text`, `x/image`, grpc) and npm
+  (`xlsx` 0.20.3 from the SheetJS CDN, `lodash-es`, `nanoid`).
+
+### Apps
+
+- **Home Assistant:** a Sign in button opens HA in a popup when it sits behind
+  single sign-on (identity-provider login pages can't be framed), then reloads
+  the embedded view.
+- **Games:** new Notus tile (online social deduction); Centipede power-ups last
+  until the next wave, with a score tally between waves; Water Sort says when a
+  position has no way out.
+- **Docs:** pandoc 3.14 for import and export.
+
+### Platform
+
+- **Toolchains:** Go 1.26.10 → 1.27.4, Node 22 → 26, Alpine 3.24 runtime.
+- **Web app:** React 19.3, react-router 7, TipTap 3.35 (with the y-tiptap Yjs
+  binding), Vite 8, Vitest 5, TypeScript 7, pdfjs 6, transformers.js 4.
+- **PDF app:** React 19.3, Vite 8, react-pdf 11, eslint 10.
+- **Go modules:** all updated; pdfcpu 0.13 → 0.16.
+
 ### Changed
 
-- **Helm chart 0.5.0: bundled images updated.** Postgres goes from 17.2 to 18.6,
-  Zitadel from v2.71.0 to v4.20.1 and rustfs from 1.0.0-beta.7 to 1.0.4 (GA).
-  The provision, bucket-init and MinIO-migration hook images are bumped too.
-  Postgres now uses the PG18 data layout (`postgres.dataMountPath`,
-  `postgres.pgdata`). Fresh Zitadel instances stay on Login V1. **Existing
-  0.4.x releases need a staged upgrade:** Zitadel one major at a time, then a
-  Postgres dump/restore. See "Upgrading from 0.4.x to 0.5.0" in
-  `deploy/helm/grown/README.md`. `deploy/manifests/grown.yaml` is not
-  re-rendered yet.
+- **Helm chart 0.5.x: bundled images updated.** Postgres goes from 17.2 to
+  18.7, Zitadel from v2.71.0 to v4.20.8 and rustfs from 1.0.0-beta.7 to 1.0.7
+  (GA). The provision, bucket-init and MinIO-migration hook images are bumped
+  too. Postgres now uses the PG18 data layout (`postgres.dataMountPath`,
+  `postgres.pgdata`). Fresh Zitadel instances stay on Login V1.
+- Grown's code links point at `code.pick.haus/grown/grown-workspace`.
 
 ## v0.4.0 (2026-09-28)
 

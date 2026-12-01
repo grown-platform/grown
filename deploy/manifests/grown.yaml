@@ -9,7 +9,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: zitadel-provision
 
 ---
@@ -29,7 +29,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: oidc
   annotations:
     "helm.sh/resource-policy": keep
@@ -50,7 +50,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: postgres
 type: Opaque
 stringData:
@@ -69,7 +69,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: rustfs
   annotations:
     # Survive `helm uninstall` so a reinstall on the retained PVC keeps working.
@@ -94,7 +94,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: s3
 type: Opaque
 stringData:
@@ -117,7 +117,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: zitadel
 type: Opaque
 stringData:
@@ -173,7 +173,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: homeassistant
 data:
   configuration.yaml: |
@@ -917,7 +917,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: postgres
 data:
   init-extra-dbs.sh: |
@@ -942,7 +942,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: zitadel
 spec:
   accessModes: ["ReadWriteOnce"]
@@ -960,7 +960,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: zitadel-provision
 rules:
   - apiGroups: [""]
@@ -977,7 +977,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: zitadel-provision
 subjects:
   - kind: ServiceAccount
@@ -999,7 +999,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: grown
 spec:
   type: ClusterIP
@@ -1046,7 +1046,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: homeassistant
 spec:
   selector:
@@ -1068,7 +1068,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: postgres
 spec:
   clusterIP: None
@@ -1094,7 +1094,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: rustfs
 spec:
   selector:
@@ -1116,7 +1116,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: zitadel
 spec:
   selector:
@@ -1138,7 +1138,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: grown
 spec:
   replicas: 1
@@ -1158,12 +1158,12 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.5.1
+        helm.sh/chart: grown-0.5.2
         app.kubernetes.io/component: grown
     spec:
       containers:
         - name: grown
-          image: "code.pick.haus/grown/grown:v0.4.0"
+          image: "code.pick.haus/grown/grown:v0.5.0"
           imagePullPolicy: IfNotPresent
           ports:
             - { name: http, containerPort: 8080 }
@@ -1273,7 +1273,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: zitadel
 spec:
   replicas: 1
@@ -1290,7 +1290,7 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.5.1
+        helm.sh/chart: grown-0.5.2
         app.kubernetes.io/component: zitadel
     spec:
       # Zitadel runs as a non-root user (uid 1000). fsGroup makes the shared RWO
@@ -1369,7 +1369,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: homeassistant
 spec:
   serviceName: grown-homeassistant
@@ -1386,11 +1386,11 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.5.1
+        helm.sh/chart: grown-0.5.2
         app.kubernetes.io/component: homeassistant
       annotations:
         # Roll the pod when the seed/onboarding/fetch scripts change.
-        checksum/seed: 7554b6dffeb88b1e1f4df481b7514d799d45f8517e14110065b10623e37f8bbf
+        checksum/seed: f2b715b706bd78f025c235ec9143b47d3df4437ae6755f42a6a5f6a5e7c01386
     spec:
       # Off on purpose: no mDNS/SSDP/Bluetooth discovery from the pod. Add
       # integrations by IP/hostname instead (see README).
@@ -1561,7 +1561,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: postgres
 spec:
   serviceName: grown-postgres
@@ -1577,7 +1577,7 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.5.1
+        helm.sh/chart: grown-0.5.2
         app.kubernetes.io/component: postgres
     spec:
       containers:
@@ -1639,7 +1639,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: rustfs
 spec:
   serviceName: grown-rustfs
@@ -1655,7 +1655,7 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.5.1
+        helm.sh/chart: grown-0.5.2
         app.kubernetes.io/component: rustfs
     spec:
       securityContext:
@@ -1736,7 +1736,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: rustfs-init
   annotations:
     "helm.sh/hook": post-install,post-upgrade
@@ -1750,7 +1750,7 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.5.1
+        helm.sh/chart: grown-0.5.2
         app.kubernetes.io/component: rustfs-init
     spec:
       restartPolicy: OnFailure
@@ -1801,7 +1801,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.5.1
+    helm.sh/chart: grown-0.5.2
     app.kubernetes.io/component: zitadel-provision
   # Run as a Helm hook so chart upgrades RECREATE it instead of patching it (a
   # Job pod template is immutable; a plain upgrade touching the Job fails with
@@ -1819,7 +1819,7 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.5.1
+        helm.sh/chart: grown-0.5.2
         app.kubernetes.io/component: zitadel-provision
     spec:
       restartPolicy: OnFailure
