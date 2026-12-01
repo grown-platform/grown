@@ -13,7 +13,7 @@ import {
   Chip,
 } from "@mui/joy";
 import CheckIcon from "@mui/icons-material/Check";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
 import LabelOutlinedIcon from "@mui/icons-material/LabelOutlined";
 import {

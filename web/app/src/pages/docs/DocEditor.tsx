@@ -16,7 +16,7 @@ import StarIcon from "@mui/icons-material/Star";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import { useEditor, EditorContent, type Editor } from "@tiptap/react";
 
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
+import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutlined";
 import TocIcon from "@mui/icons-material/Toc";
 
 import { Header } from "../../components/Header";

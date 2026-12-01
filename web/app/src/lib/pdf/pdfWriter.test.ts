@@ -7,7 +7,7 @@ const fakeJpeg = { data: new Uint8Array([0xff, 0xd8, 0xff, 0xd9]), width: 4, hei
 
 async function openWithPdfjs(bytes: Uint8Array) {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  return pdfjs.getDocument({ data: bytes.slice(), isEvalSupported: false, useSystemFonts: false }).promise;
+  return pdfjs.getDocument({ data: bytes.slice(), useSystemFonts: false }).promise;
 }
 
 describe("pdfWriter", () => {

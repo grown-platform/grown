@@ -16,7 +16,7 @@ import {
   Textarea,
   Typography,
 } from "@mui/joy";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import { DEFAULT_AUTOCORRECT, type AutoCorrectSettings } from "./autocorrect";
 
 interface Props {

@@ -17,7 +17,7 @@ import {
   Chip,
   Link,
 } from "@mui/joy";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import KeyIcon from "@mui/icons-material/VpnKey";
 import SensorsRoundedIcon from "@mui/icons-material/SensorsRounded";

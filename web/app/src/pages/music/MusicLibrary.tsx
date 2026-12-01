@@ -31,7 +31,7 @@ import RadioIcon from "@mui/icons-material/Radio";
 import AlbumIcon from "@mui/icons-material/Album";
 import PersonIcon from "@mui/icons-material/Person";
 import CastIcon from "@mui/icons-material/Cast";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlined";
 import { Header } from "../../components/Header";
 import type { User } from "../../api/types";
 import {

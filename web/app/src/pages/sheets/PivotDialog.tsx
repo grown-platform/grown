@@ -19,7 +19,7 @@ import {
   Radio,
   RadioGroup,
 } from "@mui/joy";
-import DeleteIcon from "@mui/icons-material/DeleteOutline";
+import DeleteIcon from "@mui/icons-material/DeleteOutlined";
 import { PivotTableView } from "./PivotTableView";
 import {
   AGG_TITLE,

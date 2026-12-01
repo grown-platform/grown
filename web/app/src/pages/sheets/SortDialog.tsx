@@ -18,7 +18,7 @@ import {
   Stack,
   Typography,
 } from "@mui/joy";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import type { CellRect } from "./cellRange";
 import { cellDisplay, colToLetters, parseA1Range, rectToA1 } from "./cellValue";
 import { cellGetter, guessHeader, sortRangeWith } from "./editActions";

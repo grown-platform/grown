@@ -21,7 +21,7 @@ export function PdfPreview({ url }: PdfPreviewProps) {
     let cancelled = false;
     (async () => {
       try {
-        const loadingTask = pdfjsLib.getDocument(url);
+        const loadingTask = pdfjsLib.getDocument({ url });
         const pdf = await loadingTask.promise;
         if (cancelled) return;
         const container = containerRef.current;
@@ -37,9 +37,7 @@ export function PdfPreview({ url }: PdfPreviewProps) {
           canvas.style.margin = "8px auto";
           canvas.style.boxShadow = "0 2px 8px rgba(0,0,0,0.15)";
           container.appendChild(canvas);
-          const ctx = canvas.getContext("2d");
-          if (!ctx) throw new Error("canvas 2d context unavailable");
-          await page.render({ canvasContext: ctx, viewport }).promise;
+          await page.render({ canvas, viewport }).promise;
           if (cancelled) return;
         }
       } catch (e) {
