@@ -4,6 +4,7 @@ import Collaboration from "@tiptap/extension-collaboration";
 import type * as Y from "yjs";
 import { marginExtensions } from "./margin";
 import { Suggesting, type SuggestUser } from "./suggesting";
+import { liveEditor } from "./liveEditor";
 
 // MarginEditor is a lightweight TipTap editor for page headers and footers. It
 // binds to a NAMED Yjs fragment on the shared document ("header" / "footer"),
@@ -38,11 +39,15 @@ export function MarginEditor({
   user,
   onEditor,
 }: MarginEditorProps) {
-  const editor = useEditor(
+  const editor = liveEditor(useEditor(
     {
       // TipTap 3 no longer re-renders on every transaction by default; the
       // toolbars read editor state during render, so keep the v2 behaviour.
       shouldRerenderOnTransaction: true,
+      // Create the editor after mount: TipTap 3 destroys a render-time editor
+      // unless the component commits within 1ms, which a time-sliced render of
+      // this page misses (the children then render a destroyed editor).
+      immediatelyRender: false,
       editable,
       extensions: [
         ...marginExtensions(),
@@ -51,7 +56,7 @@ export function MarginEditor({
       ],
     },
     [ydoc, field],
-  );
+  ));
 
   const kind = kindProp ?? (field.endsWith("footer") ? "footer" : "header");
 
