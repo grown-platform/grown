@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------------
 
 # ---- 1. Build the React SPA ------------------------------------------------
-FROM node:22-alpine AS web
+FROM node:26-alpine AS web
 WORKDIR /web
 # Build-time public URLs baked into the SPA. Override per-environment with
 # --build-arg. Instance-specific app hosts (CRM/Assemble) are left empty here and
@@ -38,7 +38,7 @@ RUN npm run build   # -> /web/dist
 # grown's session: it talks to the in-process backend at /pdf-api/api with cookie
 # auth and redirects 401s to grown's login. Vite base "/pdf/" makes asset URLs
 # resolve under grown's /pdf mount (vite.config.ts reads GROWN_PDF_BASE).
-FROM node:22-alpine AS pdfweb
+FROM node:26-alpine AS pdfweb
 WORKDIR /pdf
 ENV GROWN_PDF_BASE=/pdf/ \
     VITE_GROWN_INTEGRATED=true \
@@ -51,7 +51,7 @@ COPY pdf/frontend/ ./
 RUN npm run build   # -> /pdf/dist
 
 # ---- 2. Generate protos + build the Go binary ------------------------------
-FROM golang:1.26.10-alpine AS build
+FROM golang:1.27.4-alpine AS build
 RUN apk add --no-cache git
 # buf generates the gRPC + grpc-gateway code (gen/ is gitignored) using public
 # BSR remote plugins, so the build needs network but no extra local toolchain.
@@ -83,12 +83,12 @@ FROM alpine:3.24
 # (3.1.13 in 3.20/3.21, 3.6.4 in 3.22) drops tables and code blocks when
 # importing ODT, and pre-3.2 builds ignore --sandbox for embedded resources.
 # internal/docs tests pin the behaviour; CI runs them against this version.
-ARG PANDOC_VERSION=3.10
+ARG PANDOC_VERSION=3.14
 ARG TARGETARCH=amd64
 RUN apk add --no-cache ca-certificates tzdata && adduser -D -u 10001 grown \
  && case "$TARGETARCH" in \
-      amd64) sum=e0f8af62d0f267d22baa5bcefe6d5dda3a097ccc60de794b759fe03159923244 ;; \
-      arm64) sum=55413dfb0c1aec861641fe858f1f73e84848f3db497b1c0c02e62887ea76f4a4 ;; \
+      amd64) sum=c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8 ;; \
+      arm64) sum=c692f3d78a415741bbbac4cdbbbe26fa7edca1f43d2301b982fbf4009cc8cf7f ;; \
       *) echo "no pandoc checksum for $TARGETARCH" >&2; exit 1 ;; \
     esac \
  && wget -qO /tmp/pandoc.tgz "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-linux-${TARGETARCH}.tar.gz" \

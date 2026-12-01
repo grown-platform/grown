@@ -133,6 +133,7 @@ func (g *Generator) EmbedSignatures(ctx context.Context, pdfReader io.Reader, si
 		wmDesc := fmt.Sprintf("position:bl, offset:%.1f %.1f, scalefactor:%.4f, rotation:0", absX, absY, scaleFactor)
 
 		wm, err := api.ImageWatermarkForReader(
+			ctx,
 			imgBuf,
 			wmDesc,
 			true,  // onTop
@@ -148,7 +149,7 @@ func (g *Generator) EmbedSignatures(ctx context.Context, pdfReader io.Reader, si
 		pages := []string{fmt.Sprintf("%d", sig.PageNumber)}
 		outBuf := &bytes.Buffer{}
 
-		if err := api.AddWatermarks(inBuf, outBuf, pages, wm, conf); err != nil {
+		if err := api.AddWatermarks(ctx, inBuf, outBuf, pages, wm, conf); err != nil {
 			fmt.Printf("Warning: failed to add signature watermark: %v\n", err)
 			continue
 		}
@@ -180,7 +181,7 @@ func (g *Generator) EmbedSignatures(ctx context.Context, pdfReader io.Reader, si
 		wmDesc := fmt.Sprintf("position:bl, offset:%.1f %.1f, points:%d, scalefactor:1 abs, rotation:0", absX, absY, fontSize)
 		fmt.Printf("Text watermark: text=%q, fontSize=%d, desc=%s\n", tf.Text, fontSize, wmDesc)
 
-		wm, err := api.TextWatermark(tf.Text, wmDesc, true, false, types.POINTS)
+		wm, err := api.TextWatermark(ctx, tf.Text, wmDesc, true, false, types.POINTS, conf)
 		if err != nil {
 			fmt.Printf("Warning: failed to create text watermark (desc=%s): %v\n", wmDesc, err)
 			continue
@@ -189,7 +190,7 @@ func (g *Generator) EmbedSignatures(ctx context.Context, pdfReader io.Reader, si
 		pages := []string{fmt.Sprintf("%d", tf.PageNumber)}
 		outBuf := &bytes.Buffer{}
 
-		if err := api.AddWatermarks(inBuf, outBuf, pages, wm, conf); err != nil {
+		if err := api.AddWatermarks(ctx, inBuf, outBuf, pages, wm, conf); err != nil {
 			fmt.Printf("Warning: failed to add text watermark: %v\n", err)
 			continue
 		}
@@ -242,7 +243,7 @@ func (g *Generator) ValidatePDF(pdfReader io.Reader) error {
 	}
 
 	conf := model.NewDefaultConfiguration()
-	return api.Validate(bytes.NewReader(data), conf)
+	return api.Validate(context.Background(), bytes.NewReader(data), conf, nil)
 }
 
 // GetPageCount returns the number of pages in a PDF
@@ -253,7 +254,7 @@ func (g *Generator) GetPageCount(pdfReader io.Reader) (int, error) {
 	}
 
 	conf := model.NewDefaultConfiguration()
-	ctx, err := api.ReadContext(bytes.NewReader(data), conf)
+	ctx, err := api.ReadContext(context.Background(), bytes.NewReader(data), conf)
 	if err != nil {
 		return 0, err
 	}

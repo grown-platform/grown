@@ -345,7 +345,7 @@ var fidelityFeatures = []feature{
 	{"bullet list", regexp.MustCompile(`(?s)<ul>\s*<li>bullet alpha</li>`)},
 	{"nested list", regexp.MustCompile(`(?s)<ul>\s*<li>bullet nested</li>\s*</ul>\s*</li>`)},
 	{"ordered list", regexp.MustCompile(`(?s)<ol[^>]*>\s*<li>ordered one</li>\s*<li>ordered two</li>`)},
-	{"table", regexp.MustCompile(`(?s)<table.*<th>Col A</th>.*<td>cell b2</td>.*</table>`)},
+	{"table", regexp.MustCompile(`(?s)<table.*<th>(?:<strong>)?Col A(?:</strong>)?</th>.*<td>cell b2</td>.*</table>`)},
 	{"image", regexp.MustCompile(`<img [^>]*src="data:image/png;base64,iVBOR`)},
 	{"blockquote", regexp.MustCompile(`(?s)<blockquote>\s*<p>quoted passage</p>`)},
 	{"code block", regexp.MustCompile(`<pre><code>code_sample\(\)</code></pre>`)},

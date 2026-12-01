@@ -1,5 +1,5 @@
 module code.pick.haus/grown/pdf-signer
 
-go 1.22
+go 1.27.4
 
-require github.com/miekg/pkcs11 v1.1.1
+require github.com/miekg/pkcs11 v1.1.2
