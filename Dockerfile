@@ -27,6 +27,9 @@ ENV VITE_PDF_URL=$VITE_PDF_URL \
     VITE_GIT_URL=$VITE_GIT_URL \
     VITE_ASSEMBLE_URL=$VITE_ASSEMBLE_URL
 COPY web/app/package.json web/app/package-lock.json ./
+# transformers.js depends on onnxruntime-node, whose postinstall downloads
+# native binaries from NuGet; the app runs onnxruntime-web in the browser.
+ENV ONNXRUNTIME_NODE_INSTALL=skip
 RUN npm ci --no-fund --no-audit
 COPY web/app/ ./
 RUN npm run build   # -> /web/dist

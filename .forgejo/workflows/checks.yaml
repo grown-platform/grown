@@ -136,6 +136,10 @@ jobs:
         # build (publish.yaml) already runs the full `npm run build` on every
         # push, so bundling again is redundant and only makes this job slow
         # enough to get cancelled by the next push.
+        # onnxruntime-node (via transformers.js) downloads native binaries in
+        # postinstall; the browser app never uses them.
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
         run: |
           cd src/web/app
           npm ci --no-fund --no-audit
