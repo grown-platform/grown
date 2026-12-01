@@ -515,7 +515,7 @@ describe("table commands", () => {
     );
     caretIn(e, 1, 1);
     expect(splitTable(e)).toBe(true);
-    const doc = e.getJSON().content!;
+    const doc = (e.getJSON() as JSONContent).content!;
     expect(doc.map((n) => n.type)).toEqual(["table", "paragraph", "table"]);
     expect(grid(doc[0])).toEqual([["m", "a"]]);
     expect(grid(doc[2])).toEqual([
@@ -579,7 +579,7 @@ describe("table commands", () => {
     caretIn(e, 1, 0);
     expect(tableToText(e)).toBe(true);
     expect(paragraphTexts(e)).toEqual(["wide\tx y", "a\tb\tc"]);
-    expect(e.getJSON().content![0].content!.find((n) => n.text === "x")?.marks).toEqual([{ type: "italic" }]);
+    expect((e.getJSON() as JSONContent).content![0].content!.find((n) => n.text === "x")?.marks).toEqual([{ type: "italic" }]);
     // table -> text -> table gives the same grid back (the merge becomes an
     // empty cell).
     e.commands.selectAll();

@@ -143,7 +143,8 @@ describe("paragraph properties (M3)", () => {
     const e = makeEditor("<p>One</p>");
     e.commands.setParagraphProps({ lineRule: "atLeast", lineValue: 20 });
     expect(directProps(textblocks(e)[0].node)).toMatchObject({ lineRule: "atLeast", lineValue: 20 });
-    expect(e.getHTML()).toContain("line-height: max(1.15em, 20pt)");
+    // jsdom >= 27 resolves the pt operand to px (20pt = 26.6667px) when serializing.
+    expect(e.getHTML()).toMatch(/line-height: max\(1\.15em, (20pt|26\.6667px)\)/);
     e.commands.setParagraphProps({ lineRule: "auto", lineValue: 1.5 });
     expect(directProps(textblocks(e)[0].node)).toMatchObject({ lineRule: "auto", lineValue: 1.5 });
     e.commands.setParagraphProps({ lineValue: null, keepNext: null });

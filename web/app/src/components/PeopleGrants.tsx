@@ -17,7 +17,7 @@ import {
   Sheet,
 } from "@mui/joy";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import {
   searchDirectory,
   type Member,

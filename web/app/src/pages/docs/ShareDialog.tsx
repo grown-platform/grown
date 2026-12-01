@@ -18,7 +18,7 @@ import {
   CircularProgress,
 } from "@mui/joy";
 import LinkIcon from "@mui/icons-material/Link";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import {

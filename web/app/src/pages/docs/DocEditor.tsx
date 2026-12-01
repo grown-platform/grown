@@ -16,7 +16,7 @@ import StarIcon from "@mui/icons-material/Star";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import { useEditor, EditorContent, type Editor } from "@tiptap/react";
 
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
+import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutlined";
 import TocIcon from "@mui/icons-material/Toc";
 
 import { Header } from "../../components/Header";
@@ -110,6 +110,7 @@ import { FindBar, type FindMode } from "./FindBar";
 import { AutoCorrectDialog } from "./AutoCorrectDialog";
 import { getAutoCorrect, loadAutoCorrect, saveAutoCorrect } from "./autocorrect";
 import { promptLink } from "./links";
+import { liveEditor } from "./liveEditor";
 
 interface DocEditorProps {
   user: User;
@@ -232,8 +233,15 @@ export function DocEditor({ user }: DocEditorProps) {
     return () => ydoc.off("update", check);
   }, [collab]);
 
-  const editor = useEditor(
+  const editor = liveEditor(useEditor(
     {
+      // TipTap 3 no longer re-renders on every transaction by default; the
+      // toolbars read editor state during render, so keep the v2 behaviour.
+      shouldRerenderOnTransaction: true,
+      // Create the editor after mount: TipTap 3 destroys a render-time editor
+      // unless the component commits within 1ms, which a time-sliced render of
+      // this page misses (the children then render a destroyed editor).
+      immediatelyRender: false,
       extensions: buildExtensions({
         ydoc: collab.ydoc,
         provider: collab.provider,
@@ -243,7 +251,7 @@ export function DocEditor({ user }: DocEditorProps) {
       }),
     },
     [collab],
-  );
+  ));
 
   const reviewUser = useMemo(
     () => ({ name: user.display_name || user.email, color: colorFor(user.id) }),
@@ -396,7 +404,7 @@ export function DocEditor({ user }: DocEditorProps) {
       const seed = sessionStorage.getItem(`docseed:${id}`);
       if (seed === null) return;
       sessionStorage.removeItem(`docseed:${id}`);
-      editor.commands.setContent(seed);
+      editor.commands.setContent(seed, { emitUpdate: false });
     };
     const onSync = (synced: boolean) => {
       if (!synced) return;
@@ -839,7 +847,7 @@ export function DocEditor({ user }: DocEditorProps) {
 
   // Page geometry: the section at the caret drives the ruler; the first
   // section the pageless sheet; the layout the paginated view.
-  const secProps = editor && !editor.isDestroyed ? currentSection(editor).props : (pg?.settings.section ?? null) ?? {
+  const secProps = editor && !editor.isDestroyed ? currentSection(editor).props : pg?.settings.section ?? {
     pageW: 612, pageH: 792, orient: "portrait" as const, margins: { top: 72, bottom: 72, left: 72, right: 72, header: 36, footer: 36, gutter: 0 },
   };
   const indents: Indents = { left: secProps.margins.left / 72, right: secProps.margins.right / 72, firstLine };

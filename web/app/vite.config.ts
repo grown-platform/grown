@@ -30,18 +30,17 @@ function fortuneSheetAlignment(): Plugin {
 
 export default defineConfig({
   plugins: [react(), fortuneSheetAlignment()],
-  // The dev server pre-bundles dependencies with esbuild, bypassing
+  // The dev server pre-bundles dependencies with Rolldown, bypassing
   // `transform`; patch FortuneSheet there too.
   optimizeDeps: {
-    esbuildOptions: {
+    rolldownOptions: {
       plugins: [
         {
           name: "grown:fortune-sheet-alignment",
-          setup(build) {
-            build.onLoad({ filter: /@fortune-sheet[\\/]core[\\/]dist[\\/]index(\.esm)?\.js$/ }, async (args) => {
-              const { readFile } = await import("node:fs/promises");
-              return { contents: patchFortuneCore(await readFile(args.path, "utf8"), args.path), loader: "js" };
-            });
+          async load(id: string) {
+            if (!/@fortune-sheet[\\/]core[\\/]dist[\\/]index(\.esm)?\.js$/.test(id)) return null;
+            const { readFile } = await import("node:fs/promises");
+            return { code: patchFortuneCore(await readFile(id, "utf8"), id), moduleType: "js" as const };
           },
         },
       ],

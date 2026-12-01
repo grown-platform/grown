@@ -76,7 +76,9 @@ describe("OnlyOffice copy/paste: paste callbacks", () => {
     const html = selectionToHTML(src);
     expect(html).toContain("data-pm-slice");
     const dst = pasted(html);
-    expect(dst.getJSON()).toEqual(src.getJSON());
+    // Colors may come back as rgb() (the clipboard HTML goes through CSS
+    // serialization); compare them by value.
+    expect(sameColors(dst.getJSON())).toEqual(sameColors(src.getJSON()));
     // An empty internal payload is accepted and changes nothing.
     const empty = makeEditor("<p>keep</p>");
     pasteHTML(empty, "");
@@ -234,7 +236,8 @@ describe("OnlyOffice copy/paste: paste HTML", () => {
     // Copying a page break hands other editors Word's page-break <br>, and
     // pasting that back gives a page break again.
     const copied = copyAll(e).html;
-    expect(copied).toMatch(/<br[^>]*page-break-before: always/);
+    // jsdom >= 27 (like browsers) serializes the legacy property as break-before.
+    expect(copied).toMatch(/<br[^>]*(page-break-before: always|break-before: page)/);
     expect(types(pasted(copied))).toContain("pageBreak");
   });
 });
@@ -402,3 +405,12 @@ describe("Word list paragraphs (Grown)", () => {
     expect(marksAt(e, 0, 3)).toEqual([]);
   });
 });
+
+/** sameColors rewrites #rrggbb strings in a JSON tree to rgb(r, g, b). */
+function sameColors<T>(json: T): T {
+  return JSON.parse(
+    JSON.stringify(json).replace(/"#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})"/gi, (_m, r, g, b) =>
+      `"rgb(${parseInt(r, 16)}, ${parseInt(g, 16)}, ${parseInt(b, 16)})"`,
+    ),
+  ) as T;
+}

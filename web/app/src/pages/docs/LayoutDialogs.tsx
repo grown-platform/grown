@@ -25,7 +25,7 @@ import {
 } from "@mui/joy";
 import type { Editor } from "@tiptap/react";
 import * as Y from "yjs";
-import { prosemirrorJSONToYXmlFragment, yXmlFragmentToProseMirrorRootNode } from "y-prosemirror";
+import { prosemirrorJSONToYXmlFragment, yXmlFragmentToProseMirrorRootNode } from "@tiptap/y-tiptap";
 import {
   COLUMN_PRESETS,
   MARGIN_PRESETS,

@@ -23,7 +23,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import { CANVAS_H, CANVAS_W, type AnimClass, type AnimEffect, type AnimKind, type AnimStart, type Slide, type SlideElement, type TransitionType } from "./model";
 import { SlideView, type SlideFx } from "./SlideView";

@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 import JSZip from "jszip";
 import type { Editor } from "@tiptap/core";
-import { yXmlFragmentToProseMirrorRootNode } from "y-prosemirror";
+import { yXmlFragmentToProseMirrorRootNode } from "@tiptap/y-tiptap";
 import { makeEditor } from "./harness";
 import { buildDocx } from "./docx-fixture";
 import { readDocx } from "../docx/read";

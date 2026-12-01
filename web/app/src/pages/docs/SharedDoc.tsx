@@ -18,6 +18,7 @@ import { Toolbar, type EditorMode } from "./Toolbar";
 import { ParagraphDialogs } from "./ParagraphDialogs";
 import { Presence } from "./Presence";
 import { editorPageSx, workspaceSx } from "./editorStyles";
+import { liveEditor } from "./liveEditor";
 
 /** SharedDoc opens a document from a share-link token, with no account required.
  *  Editor-role links are editable; viewer-role links are read-only. */
@@ -67,8 +68,15 @@ function SharedEditor({ token, info }: { token: string; info: ShareInfo }) {
   );
   useEffect(() => () => collab.destroy(), [collab]);
 
-  const editor = useEditor(
+  const editor = liveEditor(useEditor(
     {
+      // TipTap 3 no longer re-renders on every transaction by default; the
+      // toolbars read editor state during render, so keep the v2 behaviour.
+      shouldRerenderOnTransaction: true,
+      // Create the editor after mount: TipTap 3 destroys a render-time editor
+      // unless the component commits within 1ms, which a time-sliced render of
+      // this page misses (the children then render a destroyed editor).
+      immediatelyRender: false,
       editable: canEdit,
       extensions: buildExtensions({
         ydoc: collab.ydoc,
@@ -79,7 +87,7 @@ function SharedEditor({ token, info }: { token: string; info: ShareInfo }) {
       }),
     },
     [collab],
-  );
+  ));
 
   useEffect(() => {
     if (canEdit) editor?.setEditable(mode === "editing");

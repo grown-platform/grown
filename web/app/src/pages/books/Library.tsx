@@ -36,7 +36,7 @@ import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import LibraryBooksIcon from "@mui/icons-material/LibraryBooks";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlined";
 import AddIcon from "@mui/icons-material/Add";
 import CollectionsBookmarkIcon from "@mui/icons-material/CollectionsBookmark";
 import DeleteIcon from "@mui/icons-material/Delete";

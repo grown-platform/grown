@@ -5,7 +5,7 @@ import { GrownTable, GrownTableView, GrownTableCell, GrownTableHeader, GrownTabl
 import StarterKit from "@tiptap/starter-kit";
 import Strike from "@tiptap/extension-strike";
 import Underline from "@tiptap/extension-underline";
-import TextStyle from "@tiptap/extension-text-style";
+import { TextStyle } from "@tiptap/extension-text-style";
 import Color from "@tiptap/extension-color";
 import Highlight from "@tiptap/extension-highlight";
 import TextAlign from "@tiptap/extension-text-align";
@@ -18,7 +18,7 @@ import { objectAttributeSpecs } from "./objects";
 import Subscript from "@tiptap/extension-subscript";
 import Superscript from "@tiptap/extension-superscript";
 import Collaboration from "@tiptap/extension-collaboration";
-import CollaborationCursor from "@tiptap/extension-collaboration-cursor";
+import CollaborationCaret from "@tiptap/extension-collaboration-caret";
 import { InsertionMark, DeletionMark, FormatChangeMark, TrackParagraphs, Suggesting } from "./suggesting";
 import { Drawing } from "./drawing";
 import { MathNode } from "./math/MathNode";
@@ -574,6 +574,12 @@ const SchemeStrike = Strike.extend({
  *  default) Yjs owns history, so StarterKit's undo/redo is disabled
  *  (Collaboration provides it). With `collab: false` the Yjs extensions are
  *  left out and StarterKit's history is kept. */
+/** TipTap 3's StarterKit also bundles Link, Underline, ListKeymap and
+ *  TrailingNode. Grown adds its own Link and Underline, and the other two
+ *  would change the document model and keymap, so keep StarterKit to its v2
+ *  set (Strike is replaced by SchemeStrike below). */
+const STARTER_KIT_V2_SET = { strike: false, link: false, underline: false, listKeymap: false, trailingNode: false } as const;
+
 export function buildExtensions(opts: BuildOpts) {
   const userName = opts.userName ?? "Test user";
   const userColor = opts.userColor ?? "#1a73e8";
@@ -585,15 +591,15 @@ export function buildExtensions(opts: BuildOpts) {
         : []
       : [
           Collaboration.configure({ document: opts.ydoc }),
-          CollaborationCursor.configure({
+          CollaborationCaret.configure({
             provider: opts.provider,
             user: { name: userName, color: userColor },
           }),
         ];
   return [
     opts.collab === false && !localYdoc
-      ? StarterKit.configure({ strike: false })
-      : StarterKit.configure({ history: false, strike: false }),
+      ? StarterKit.configure(STARTER_KIT_V2_SET)
+      : StarterKit.configure({ ...STARTER_KIT_V2_SET, undoRedo: false }),
     // Strikethrough's chord depends on the shortcut scheme (Ctrl+Shift+S in
     // Office, Alt+Shift+5 in Google), so DocShortcuts binds it. Right after
     // StarterKit, where StarterKit's own Strike sat, so the mark order (and

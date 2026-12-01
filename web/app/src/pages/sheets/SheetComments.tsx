@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Box, Button, Chip, Divider, IconButton, Sheet, Textarea, Typography } from "@mui/joy";
 import CloseIcon from "@mui/icons-material/Close";
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutlined";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { threadAddress, type CellComment, type CommentThread } from "./cellComments";
 

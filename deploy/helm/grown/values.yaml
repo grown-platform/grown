@@ -290,7 +290,7 @@ auth:
 zitadel:
   image:
     repository: ghcr.io/zitadel/zitadel
-    tag: "v4.20.1"
+    tag: "v4.20.8"
     pullPolicy: IfNotPresent
   # 32-char master key that encrypts Zitadel secrets at rest. CHANGE for prod;
   # MUST stay stable across restarts (random per-boot => stored secrets break).
@@ -331,7 +331,7 @@ zitadel:
       memory: 1Gi
   # provisioning Job that creates the grown OIDC app + writes clientSecretName.
   provision:
-    image: alpine/k8s:1.37.2
+    image: alpine/k8s:1.37.3
 
 # -----------------------------------------------------------------------------
 # Bundled Postgres (plain StatefulSet — NOT CNPG, so no operator needed).
@@ -342,7 +342,7 @@ postgres:
   externalDsn: ""
   image:
     repository: postgres
-    tag: "18.6-alpine"
+    tag: "18.7-alpine"
     pullPolicy: IfNotPresent
   # PG18 images use PGDATA=/var/lib/postgresql/<major>/docker with the volume
   # mounted at /var/lib/postgresql (the pg_ctlcluster layout, which lets a
@@ -383,7 +383,7 @@ rustfs:
   enabled: true
   image:
     repository: rustfs/rustfs
-    tag: "1.0.4"
+    tag: "1.0.7"
     pullPolicy: IfNotPresent
   # Bucket-init hook image (AWS CLI; multi-arch, public).
   initImage: public.ecr.aws/aws-cli/aws-cli:2.39.6

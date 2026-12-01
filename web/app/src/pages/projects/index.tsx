@@ -37,7 +37,7 @@ import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
 import LabelOutlinedIcon from "@mui/icons-material/LabelOutlined";
 import AssignmentIndIcon from "@mui/icons-material/AssignmentInd";
 import GroupsIcon from "@mui/icons-material/Groups";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import MenuIcon from "@mui/icons-material/Menu";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";

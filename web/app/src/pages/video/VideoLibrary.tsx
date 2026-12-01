@@ -31,7 +31,7 @@ import DownloadIcon from "@mui/icons-material/Download";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import ShareIcon from "@mui/icons-material/Share";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlined";
 import PlaylistAddIcon from "@mui/icons-material/PlaylistAdd";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import LinearProgress from "@mui/joy/LinearProgress";

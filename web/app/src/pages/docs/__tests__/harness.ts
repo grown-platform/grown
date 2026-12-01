@@ -73,7 +73,7 @@ const live = new Set<Editor>();
 
 afterEach(() => {
   for (const e of live) {
-    const el = e.options.element;
+    const el = e.options.element instanceof Element ? e.options.element : null;
     e.destroy();
     el?.remove();
   }

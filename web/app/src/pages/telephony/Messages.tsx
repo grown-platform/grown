@@ -13,7 +13,7 @@ import {
 import AddCommentIcon from "@mui/icons-material/AddComment";
 import SendIcon from "@mui/icons-material/Send";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
+import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutlined";
 import SmsIcon from "@mui/icons-material/Sms";
 import CloseIcon from "@mui/icons-material/Close";
 import type { User } from "../../api/types";

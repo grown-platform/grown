@@ -9,8 +9,9 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: zitadel-provision
+
 ---
 # Source: grown/templates/oidc-secret.yaml
 # Bundled OIDC: seed a placeholder secret so grown's secretKeyRef resolves on
@@ -28,7 +29,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: oidc
   annotations:
     "helm.sh/resource-policy": keep
@@ -36,6 +37,7 @@ type: Opaque
 stringData:
   client-id: "CHANGE_ME"
   client-secret: "CHANGE_ME"
+
 ---
 # Source: grown/templates/postgres.yaml
 # Bundled Postgres — a plain StatefulSet (NOT CNPG, so no operator required).
@@ -48,13 +50,14 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: postgres
 type: Opaque
 stringData:
   POSTGRES_USER: "grown"
   POSTGRES_PASSWORD: "DevPassword!1"
   POSTGRES_DB: "grown"
+
 ---
 # Source: grown/templates/rustfs.yaml
 # rustfs root credentials (also what grown + the pdf app authenticate with).
@@ -66,7 +69,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: rustfs
   annotations:
     # Survive `helm uninstall` so a reinstall on the retained PVC keeps working.
@@ -75,6 +78,7 @@ type: Opaque
 data:
   access_key: "Z3Jvd24="
   secret_key: "RGV2UGFzc3dvcmQhMQ=="
+
 ---
 # Source: grown/templates/s3-secret.yaml
 # S3 connection secret grown reads (mirrors the homelab grown-s3 secret shape).
@@ -90,12 +94,13 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: s3
 type: Opaque
 stringData:
   endpoint: "http://grown-rustfs.grown.svc.cluster.local:9100"
   bucket: "grown-default"
+
 ---
 # Source: grown/templates/zitadel.yaml
 # Bundled Zitadel (OIDC provider). One Deployment running `start-from-init`,
@@ -112,7 +117,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: zitadel
 type: Opaque
 stringData:
@@ -145,6 +150,15 @@ stringData:
   ZITADEL_FIRSTINSTANCE_ORG_MACHINE_MACHINE_USERNAME: "bootstrap"
   ZITADEL_FIRSTINSTANCE_ORG_MACHINE_MACHINE_NAME: "Bootstrap SA"
   ZITADEL_FIRSTINSTANCE_ORG_MACHINE_PAT_EXPIRATIONDATE: "2099-01-01T00:00:00Z"
+  # Zitadel v4 defaults NEW instances to "Login V2 required", which needs the
+  # separate zitadel-login container. This chart doesn't ship it: demo login,
+  # the provisioning Job and the headless curl flows all drive the built-in
+  # Login V1 pages (/ui/login). Keep V1 on fresh installs. DefaultInstance
+  # settings only apply when an instance is created, so this is a no-op for an
+  # instance upgraded from v2/v3 (those keep Login V1 anyway).
+  # Key verified against v4.20.1 cmd/defaults.yaml.
+  ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_REQUIRED: "false"
+
 ---
 # Source: grown/templates/homeassistant-seed.yaml
 # Home Assistant pod files (see homeassistant.yaml): the first-start config seed
@@ -159,7 +173,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: homeassistant
 data:
   configuration.yaml: |
@@ -890,6 +904,8 @@ data:
     
     if __name__ == "__main__":
         sys.exit(main())
+    
+
 ---
 # Source: grown/templates/postgres.yaml
 # Init script: creates extra databases owned by the grown user.
@@ -901,7 +917,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: postgres
 data:
   init-extra-dbs.sh: |
@@ -915,6 +931,7 @@ data:
       SELECT 'CREATE DATABASE pdf OWNER "'||current_user||'"'
       WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'pdf')\gexec
     EOSQL
+
 ---
 # Source: grown/templates/zitadel.yaml
 apiVersion: v1
@@ -925,13 +942,14 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: zitadel
 spec:
   accessModes: ["ReadWriteOnce"]
   resources:
     requests:
       storage: 64Mi
+
 ---
 # Source: grown/templates/zitadel-provision.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -942,12 +960,13 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: zitadel-provision
 rules:
   - apiGroups: [""]
     resources: ["secrets"]
     verbs: ["get", "create", "update", "patch"]
+
 ---
 # Source: grown/templates/zitadel-provision.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -958,7 +977,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: zitadel-provision
 subjects:
   - kind: ServiceAccount
@@ -967,6 +986,7 @@ roleRef:
   kind: Role
   name: grown-zitadel-provision
   apiGroup: rbac.authorization.k8s.io
+
 ---
 # Source: grown/templates/grown.yaml
 # The grown app: Deployment + Service. Env mirrors the homelab gitops
@@ -979,7 +999,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: grown
 spec:
   type: ClusterIP
@@ -996,6 +1016,7 @@ spec:
       port: 9000
       targetPort: 9000
       protocol: TCP
+
 ---
 # Source: grown/templates/homeassistant.yaml
 # Home Assistant, installed with grown by default (homeAssistant.enabled).
@@ -1025,7 +1046,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: homeassistant
 spec:
   selector:
@@ -1036,6 +1057,7 @@ spec:
     - name: http
       port: 8123
       targetPort: http
+
 ---
 # Source: grown/templates/postgres.yaml
 apiVersion: v1
@@ -1046,7 +1068,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: postgres
 spec:
   clusterIP: None
@@ -1058,6 +1080,7 @@ spec:
     - name: postgres
       port: 5432
       targetPort: 5432
+
 ---
 # Source: grown/templates/rustfs.yaml
 # Bundled rustfs (S3-compatible object storage; replaces MinIO in chart 0.2.0).
@@ -1071,7 +1094,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: rustfs
 spec:
   selector:
@@ -1082,6 +1105,7 @@ spec:
     - name: s3
       port: 9100
       targetPort: s3
+
 ---
 # Source: grown/templates/zitadel.yaml
 apiVersion: v1
@@ -1092,7 +1116,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: zitadel
 spec:
   selector:
@@ -1103,6 +1127,7 @@ spec:
     - name: http
       port: 8080
       targetPort: 8080
+
 ---
 # Source: grown/templates/grown.yaml
 apiVersion: apps/v1
@@ -1113,7 +1138,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: grown
 spec:
   replicas: 1
@@ -1133,7 +1158,7 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.4.1
+        helm.sh/chart: grown-0.5.1
         app.kubernetes.io/component: grown
     spec:
       containers:
@@ -1237,6 +1262,7 @@ spec:
             httpGet: { path: /healthz, port: 8080 }
             initialDelaySeconds: 30
             periodSeconds: 30
+
 ---
 # Source: grown/templates/zitadel.yaml
 apiVersion: apps/v1
@@ -1247,7 +1273,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: zitadel
 spec:
   replicas: 1
@@ -1264,7 +1290,7 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.4.1
+        helm.sh/chart: grown-0.5.1
         app.kubernetes.io/component: zitadel
     spec:
       # Zitadel runs as a non-root user (uid 1000). fsGroup makes the shared RWO
@@ -1275,7 +1301,7 @@ spec:
       initContainers:
         # Wait for Postgres to accept connections before init.
         - name: wait-for-postgres
-          image: "postgres:17.2-alpine"
+          image: "postgres:18.7-alpine"
           command:
             - sh
             - -c
@@ -1285,7 +1311,7 @@ spec:
               done
       containers:
         - name: zitadel
-          image: "ghcr.io/zitadel/zitadel:v2.71.0"
+          image: "ghcr.io/zitadel/zitadel:v4.20.8"
           imagePullPolicy: IfNotPresent
           args:
             - start-from-init
@@ -1332,6 +1358,7 @@ spec:
         - name: shared
           persistentVolumeClaim:
             claimName: grown-zitadel-shared
+
 ---
 # Source: grown/templates/homeassistant.yaml
 apiVersion: apps/v1
@@ -1342,7 +1369,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: homeassistant
 spec:
   serviceName: grown-homeassistant
@@ -1359,11 +1386,11 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.4.1
+        helm.sh/chart: grown-0.5.1
         app.kubernetes.io/component: homeassistant
       annotations:
         # Roll the pod when the seed/onboarding/fetch scripts change.
-        checksum/seed: 01a0b161fc06a43a43aab5203201ec33700be895b30005f9b306fb6d4d6f9ffa
+        checksum/seed: 7554b6dffeb88b1e1f4df481b7514d799d45f8517e14110065b10623e37f8bbf
     spec:
       # Off on purpose: no mDNS/SSDP/Bluetooth discovery from the pod. Add
       # integrations by IP/hostname instead (see README).
@@ -1523,6 +1550,7 @@ spec:
         resources:
           requests:
             storage: 5Gi
+
 ---
 # Source: grown/templates/postgres.yaml
 apiVersion: apps/v1
@@ -1533,7 +1561,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: postgres
 spec:
   serviceName: grown-postgres
@@ -1549,25 +1577,25 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.4.1
+        helm.sh/chart: grown-0.5.1
         app.kubernetes.io/component: postgres
     spec:
       containers:
         - name: postgres
-          image: "postgres:17.2-alpine"
+          image: "postgres:18.7-alpine"
           imagePullPolicy: IfNotPresent
           envFrom:
             - secretRef:
                 name: grown-postgres
           env:
             - name: PGDATA
-              value: /var/lib/postgresql/data/pgdata
+              value: "/var/lib/postgresql/18/docker"
           ports:
             - name: postgres
               containerPort: 5432
           volumeMounts:
             - name: data
-              mountPath: /var/lib/postgresql/data
+              mountPath: /var/lib/postgresql
             - name: init
               mountPath: /docker-entrypoint-initdb.d
           readinessProbe:
@@ -1600,6 +1628,7 @@ spec:
         resources:
           requests:
             storage: 10Gi
+
 ---
 # Source: grown/templates/rustfs.yaml
 apiVersion: apps/v1
@@ -1610,7 +1639,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: rustfs
 spec:
   serviceName: grown-rustfs
@@ -1626,7 +1655,7 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.4.1
+        helm.sh/chart: grown-0.5.1
         app.kubernetes.io/component: rustfs
     spec:
       securityContext:
@@ -1639,7 +1668,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: rustfs
-          image: "rustfs/rustfs:1.0.0-beta.7"
+          image: "rustfs/rustfs:1.0.7"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -1707,7 +1736,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: rustfs-init
   annotations:
     "helm.sh/hook": post-install,post-upgrade
@@ -1721,13 +1750,13 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.4.1
+        helm.sh/chart: grown-0.5.1
         app.kubernetes.io/component: rustfs-init
     spec:
       restartPolicy: OnFailure
       containers:
         - name: s3init
-          image: public.ecr.aws/aws-cli/aws-cli:2.22.35
+          image: public.ecr.aws/aws-cli/aws-cli:2.39.6
           command:
             - sh
             - -c
@@ -1753,6 +1782,7 @@ spec:
           resources:
             requests: { cpu: 10m, memory: 64Mi }
             limits: { memory: 256Mi }
+
 ---
 # Source: grown/templates/zitadel-provision.yaml
 # Provisioning Job: waits for Zitadel + the bootstrap PAT (written by
@@ -1771,7 +1801,7 @@ metadata:
     app.kubernetes.io/name: grown
     app.kubernetes.io/instance: grown
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: grown-0.4.1
+    helm.sh/chart: grown-0.5.1
     app.kubernetes.io/component: zitadel-provision
   # Run as a Helm hook so chart upgrades RECREATE it instead of patching it (a
   # Job pod template is immutable; a plain upgrade touching the Job fails with
@@ -1789,7 +1819,7 @@ spec:
         app.kubernetes.io/name: grown
         app.kubernetes.io/instance: grown
         app.kubernetes.io/managed-by: Helm
-        helm.sh/chart: grown-0.4.1
+        helm.sh/chart: grown-0.5.1
         app.kubernetes.io/component: zitadel-provision
     spec:
       restartPolicy: OnFailure
@@ -1816,7 +1846,7 @@ spec:
             claimName: grown-zitadel-shared
       containers:
         - name: provision
-          image: alpine/k8s:1.32.2
+          image: alpine/k8s:1.37.3
           env:
             - name: ZITADEL_URL
               value: "http://grown-zitadel.grown.svc.cluster.local:8080"
@@ -1949,3 +1979,4 @@ spec:
                 --from-literal=client-secret="$CSECRET" \
                 --dry-run=client -o yaml | kubectl apply -f -
               echo "=== Wrote $SECRET_NAME (client-id/client-secret) ==="
+

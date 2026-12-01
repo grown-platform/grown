@@ -1,3 +1,4 @@
+import type { JSONContent } from "@tiptap/core";
 // Direct DOCX import / export (Docs M6). Fixtures are built in code
 // (docx-fixture.ts); no third-party files are committed.
 import { describe, expect, it, vi } from "vitest";
@@ -81,7 +82,7 @@ describe("docx reader", () => {
 
   it("maps run formatting to marks", async () => {
     const { editor } = await importInto(await buildDocx(richParts()));
-    const para = editor.getJSON().content![2];
+    const para = (editor.getJSON() as JSONContent).content![2];
     const runs = (para.content ?? []).map((t) => [t.text, (t.marks ?? []).map((m) => (m.attrs ? `${m.type}:${JSON.stringify(m.attrs)}` : m.type))]);
     const marksOf = (text: string) => runs.find(([t]) => t === text)?.[1] as string[];
     expect(marksOf("bold")).toEqual(["bold"]);

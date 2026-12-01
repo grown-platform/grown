@@ -80,7 +80,7 @@ const nodesOf = (json: JSONContent, type: string): JSONContent[] => {
 describe("docx references: reader", () => {
   it("maps a TOC, bookmarks, fields and anchored links with tooltips", async () => {
     const { editor, imp } = await importBody(WORD_BODY);
-    const json = editor.getJSON();
+    const json = editor.getJSON() as JSONContent;
     const [toc] = nodesOf(json, "tableOfContents");
     expect(toc.attrs!.instr).toBe('TOC \\o "1-2" \\h \\z \\u');
     expect(toc.content!.map((e) => [e.attrs!.level, e.attrs!.page, e.content![0].text, e.content![0].marks?.[0]?.attrs?.href])).toEqual([

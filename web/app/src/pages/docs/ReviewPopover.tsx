@@ -21,7 +21,7 @@ interface Shown {
 
 const WIDTH = 280;
 
-export function ReviewPopover({ sources, container, hidden }: { sources: ReviewSource[]; container: RefObject<HTMLElement>; hidden?: boolean }) {
+export function ReviewPopover({ sources, container, hidden }: { sources: ReviewSource[]; container: RefObject<HTMLElement | null>; hidden?: boolean }) {
   const [shown, setShown] = useState<Shown | null>(null);
 
   const update = useCallback(() => {

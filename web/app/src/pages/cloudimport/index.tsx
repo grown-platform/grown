@@ -16,9 +16,9 @@ import {
 } from "@mui/joy";
 import CloudDownloadIcon from "@mui/icons-material/CloudDownload";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
-import PauseCircleOutlineIcon from "@mui/icons-material/PauseCircleOutline";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
+import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlined";
+import PauseCircleOutlineIcon from "@mui/icons-material/PauseCircleOutlined";
 import HourglassTopIcon from "@mui/icons-material/HourglassTop";
 import { Header } from "../../components/Header";
 import type { User } from "../../api/types";

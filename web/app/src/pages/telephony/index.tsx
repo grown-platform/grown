@@ -23,7 +23,7 @@ import MicIcon from "@mui/icons-material/Mic";
 import MicOffIcon from "@mui/icons-material/MicOff";
 import BackspaceIcon from "@mui/icons-material/Backspace";
 import PersonIcon from "@mui/icons-material/Person";
-import ChatIcon from "@mui/icons-material/ChatBubbleOutline";
+import ChatIcon from "@mui/icons-material/ChatBubbleOutlined";
 import AdminPanelSettingsIcon from "@mui/icons-material/AdminPanelSettings";
 import { Header } from "../../components/Header";
 import type { User } from "../../api/types";

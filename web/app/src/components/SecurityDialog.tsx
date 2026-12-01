@@ -20,7 +20,7 @@ import SecurityIcon from "@mui/icons-material/Security";
 import VpnKeyIcon from "@mui/icons-material/VpnKey";
 import PhonelinkLockIcon from "@mui/icons-material/PhonelinkLock";
 import FingerprintIcon from "@mui/icons-material/Fingerprint";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import AddIcon from "@mui/icons-material/Add";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import type { User } from "../api/types";

@@ -44,7 +44,7 @@ import MyLocationIcon from "@mui/icons-material/MyLocation";
 import SearchIcon from "@mui/icons-material/Search";
 import DownloadForOfflineIcon from "@mui/icons-material/DownloadForOffline";
 import StorageIcon from "@mui/icons-material/Storage";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Header } from "../../components/Header";

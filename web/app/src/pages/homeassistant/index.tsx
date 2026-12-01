@@ -13,7 +13,7 @@ import {
 import { Link as RouterLink } from "react-router-dom";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import RefreshIcon from "@mui/icons-material/Refresh";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlined";
 import SensorsRoundedIcon from "@mui/icons-material/SensorsRounded";
 import LoginRoundedIcon from "@mui/icons-material/LoginRounded";
 import { Header } from "../../components/Header";

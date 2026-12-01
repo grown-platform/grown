@@ -2,6 +2,7 @@ package pdf
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"log/slog"
@@ -85,7 +86,7 @@ func (g *Generator) BakeAnnotations(pdfBytes []byte, annotationsJSON []byte) ([]
 
 	// Page dimensions in PDF user space (points). pdfcpu returns one
 	// entry per page; we index by 1-based pageNumber.
-	dims, err := api.PageDims(bytes.NewReader(pdfBytes), conf)
+	dims, err := api.PageDims(context.Background(), bytes.NewReader(pdfBytes), conf)
 	if err != nil {
 		return nil, fmt.Errorf("read page dimensions: %w", err)
 	}
@@ -118,7 +119,7 @@ func (g *Generator) BakeAnnotations(pdfBytes []byte, annotationsJSON []byte) ([]
 	}
 
 	out := &bytes.Buffer{}
-	if err := api.AddAnnotationsMap(bytes.NewReader(pdfBytes), out, byPage, conf); err != nil {
+	if err := api.AddAnnotationsMap(context.Background(), bytes.NewReader(pdfBytes), out, byPage, conf); err != nil {
 		return nil, fmt.Errorf("pdfcpu AddAnnotationsMap: %w", err)
 	}
 
@@ -172,10 +173,10 @@ func renderAnnotation(a Annotation, pageDim types.Dim) ([]model.AnnotationRender
 			model.AnnPrint, // flags
 			&strokeCol,
 			"pdf", // title
-			nil,       // popup
-			nil,       // ca
-			"",        // rc
-			"",        // subject
+			nil,   // popup
+			nil,   // ca
+			"",    // rc
+			"",    // subject
 			[]model.InkPath{path},
 			bw,
 			model.BSSolid,

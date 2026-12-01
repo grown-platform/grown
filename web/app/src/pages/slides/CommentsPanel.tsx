@@ -10,7 +10,7 @@ import { Box, Button, Chip, IconButton, Option, Select, Sheet, Textarea, Typogra
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ReplayIcon from "@mui/icons-material/Replay";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import AddCommentIcon from "@mui/icons-material/AddComment";
 import type { DeckDoc, Slide, SlideElement } from "./model";
 import { elementName } from "./elementOps";

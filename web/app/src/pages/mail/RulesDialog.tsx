@@ -17,7 +17,7 @@ import {
   Chip,
   CircularProgress,
 } from "@mui/joy";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import AddIcon from "@mui/icons-material/Add";
 import { listRules, createRule, deleteRule } from "./api";
 import type { MailRule, RuleInput } from "./types";

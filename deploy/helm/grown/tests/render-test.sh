@@ -53,12 +53,12 @@ out=$(render) || { bad "render defaults"; out=""; }
 hasnt "$out" 'image: "?minio/' "no minio image by default"
 hasnt "$out" "name: $REL-minio" "no minio resources by default"
 hasnt "$out" 'migrate-from-minio' "no migration job by default"
-has "$out" 'image: "rustfs/rustfs:1\.0\.4"' "rustfs image"
+has "$out" 'image: "rustfs/rustfs:1\.0\.7"' "rustfs image"
 
 # 0.5.0: bundled Postgres 18 with the PG18 docker data layout; Zitadel v4 keeps
 # Login V1 on fresh installs.
 pg=$(doc StatefulSet "$REL-postgres" <<<"$out")
-has "$pg" 'image: "postgres:18\.6-alpine"' "postgres 18.6 image"
+has "$pg" 'image: "postgres:18\.7-alpine"' "postgres 18.7 image"
 has "$pg" 'value: "/var/lib/postgresql/18/docker"' "PGDATA uses the PG18 layout"
 has "$pg" 'mountPath: /var/lib/postgresql$' "data volume mounted at /var/lib/postgresql"
 has "$out" 'ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_REQUIRED: "false"' "zitadel keeps Login V1"
